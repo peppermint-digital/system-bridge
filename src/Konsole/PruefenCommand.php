@@ -1,12 +1,12 @@
 <?php
 
-namespace Peppermint\Verbindungen\Konsole;
+namespace Peppermint\SystemBridge\Konsole;
 
 use Illuminate\Console\Command;
-use Peppermint\Verbindungen\Ablauf\Pflege;
-use Peppermint\Verbindungen\Fehler\VerbindungFehler;
-use Peppermint\Verbindungen\Modelle\Verbindung;
-use Peppermint\Verbindungen\Stand;
+use Peppermint\SystemBridge\Ablauf\Pflege;
+use Peppermint\SystemBridge\Fehler\VerbindungFehler;
+use Peppermint\SystemBridge\Modelle\Verbindung;
+use Peppermint\SystemBridge\Stand;
 
 class PruefenCommand extends Command
 {

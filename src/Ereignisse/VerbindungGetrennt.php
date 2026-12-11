@@ -1,8 +1,8 @@
 <?php
 
-namespace Peppermint\Verbindungen\Ereignisse;
+namespace Peppermint\SystemBridge\Ereignisse;
 
-use Peppermint\Verbindungen\Modelle\Verbindung;
+use Peppermint\SystemBridge\Modelle\Verbindung;
 
 /** Hier oder von der Gegenseite getrennt, oder durch eine neue Verbindung ersetzt. */
 final readonly class VerbindungGetrennt

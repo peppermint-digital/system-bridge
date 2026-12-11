@@ -1,6 +1,6 @@
 <?php
 
-namespace Peppermint\Verbindungen\Fehler;
+namespace Peppermint\SystemBridge\Fehler;
 
 use RuntimeException;
 

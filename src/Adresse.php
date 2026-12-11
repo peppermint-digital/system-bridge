@@ -1,9 +1,9 @@
 <?php
 
-namespace Peppermint\Verbindungen;
+namespace Peppermint\SystemBridge;
 
-use Peppermint\Verbindungen\Fehler\VerbindungFehler;
-use Peppermint\Verbindungen\Modelle\Verbindung;
+use Peppermint\SystemBridge\Fehler\VerbindungFehler;
+use Peppermint\SystemBridge\Modelle\Verbindung;
 
 /** Herkunft eines Systems: `https://host`, sonst nichts. Der Pfad steht immer im Paket. */
 final class Adresse
@@ -75,7 +75,7 @@ final class Adresse
     {
         $liste = [];
 
-        foreach ([...(array) config('verbindungen.bekannt', []), ...$this->zusaetzlich] as $eintrag) {
+        foreach ([...(array) config('system-bridge.bekannt', []), ...$this->zusaetzlich] as $eintrag) {
             $liste[self::pruefe($eintrag['adresse'])] = $eintrag['name'];
         }
 

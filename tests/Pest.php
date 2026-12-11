@@ -1,5 +1,5 @@
 <?php
 
-use Peppermint\Verbindungen\Tests\TestCase;
+use Peppermint\SystemBridge\Tests\TestCase;
 
 uses(TestCase::class)->in('Feature');

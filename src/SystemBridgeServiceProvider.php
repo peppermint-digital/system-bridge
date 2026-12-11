@@ -1,6 +1,6 @@
 <?php
 
-namespace Peppermint\Verbindungen;
+namespace Peppermint\SystemBridge;
 
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
@@ -8,21 +8,21 @@ use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\ServiceProvider;
-use Peppermint\Verbindungen\Http\Middleware\PrueftVerbindung;
-use Peppermint\Verbindungen\Konsole\PruefenCommand;
+use Peppermint\SystemBridge\Http\Middleware\PrueftVerbindung;
+use Peppermint\SystemBridge\Konsole\PruefenCommand;
 
-class VerbindungenServiceProvider extends ServiceProvider
+class SystemBridgeServiceProvider extends ServiceProvider
 {
     public function register(): void
     {
-        $this->mergeConfigFrom(__DIR__.'/../config/verbindungen.php', 'verbindungen');
+        $this->mergeConfigFrom(__DIR__.'/../config/system-bridge.php', 'system-bridge');
         $this->app->singleton(Adresse::class);
         $this->app->singleton(Verzeichnis::class);
     }
 
     public function boot(): void
     {
-        $this->publishes([__DIR__.'/../config/verbindungen.php' => config_path('verbindungen.php')], 'verbindungen-config');
+        $this->publishes([__DIR__.'/../config/system-bridge.php' => config_path('system-bridge.php')], 'system-bridge-config');
         $this->loadMigrationsFrom(__DIR__.'/../database/migrations');
 
         Route::aliasMiddleware('verbindung', PrueftVerbindung::class);

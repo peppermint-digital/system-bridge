@@ -1,6 +1,6 @@
 <?php
 
-namespace Peppermint\Verbindungen;
+namespace Peppermint\SystemBridge;
 
 final class Geheim
 {

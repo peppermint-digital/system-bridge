@@ -1,17 +1,17 @@
 <?php
 
-namespace Peppermint\Verbindungen\Modelle;
+namespace Peppermint\SystemBridge\Modelle;
 
 use Illuminate\Contracts\Encryption\DecryptException;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Client\PendingRequest;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
-use Peppermint\Verbindungen\Adresse;
-use Peppermint\Verbindungen\Einheiten\Einheit;
-use Peppermint\Verbindungen\Netz\Leitung;
-use Peppermint\Verbindungen\Stand;
-use Peppermint\Verbindungen\Verzeichnis;
+use Peppermint\SystemBridge\Adresse;
+use Peppermint\SystemBridge\Einheiten\Einheit;
+use Peppermint\SystemBridge\Netz\Leitung;
+use Peppermint\SystemBridge\Stand;
+use Peppermint\SystemBridge\Verzeichnis;
 
 /**
  * @property int $id

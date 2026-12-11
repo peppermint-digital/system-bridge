@@ -1,21 +1,21 @@
 <?php
 
-namespace Peppermint\Verbindungen\Tests;
+namespace Peppermint\SystemBridge\Tests;
 
 use Illuminate\Container\Container;
 use Illuminate\Foundation\Bootstrap\HandleExceptions;
 use Illuminate\Http\Client\Response;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Facade;
-use Peppermint\Verbindungen\Facades\Verbindungen;
-use Peppermint\Verbindungen\Modelle\Verbindung;
-use Peppermint\Verbindungen\Tests\Welt\FesteNamen;
-use Peppermint\Verbindungen\Tests\Welt\Laden;
-use Peppermint\Verbindungen\Tests\Welt\ManagerProvider;
-use Peppermint\Verbindungen\Tests\Welt\Produkt;
-use Peppermint\Verbindungen\Tests\Welt\SfpProvider;
-use Peppermint\Verbindungen\Tests\Welt\ShopProvider;
-use Peppermint\Verbindungen\Tests\Welt\Welt;
+use Peppermint\SystemBridge\Facades\Verbindungen;
+use Peppermint\SystemBridge\Modelle\Verbindung;
+use Peppermint\SystemBridge\Tests\Welt\FesteNamen;
+use Peppermint\SystemBridge\Tests\Welt\Laden;
+use Peppermint\SystemBridge\Tests\Welt\ManagerProvider;
+use Peppermint\SystemBridge\Tests\Welt\Produkt;
+use Peppermint\SystemBridge\Tests\Welt\SfpProvider;
+use Peppermint\SystemBridge\Tests\Welt\ShopProvider;
+use Peppermint\SystemBridge\Tests\Welt\Welt;
 
 abstract class TestCase extends \PHPUnit\Framework\TestCase
 {

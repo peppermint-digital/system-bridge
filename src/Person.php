@@ -1,6 +1,6 @@
 <?php
 
-namespace Peppermint\Verbindungen;
+namespace Peppermint\SystemBridge;
 
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
@@ -24,11 +24,11 @@ final class Person
 
     public static function produkt(): string
     {
-        return Str::limit((string) (config('verbindungen.produkt') ?? Str::slug((string) config('app.name'))), 60, '');
+        return Str::limit((string) (config('system-bridge.produkt') ?? Str::slug((string) config('app.name'))), 60, '');
     }
 
     public static function produktName(): string
     {
-        return Str::limit((string) (config('verbindungen.name') ?? config('app.name')), 120, '');
+        return Str::limit((string) (config('system-bridge.name') ?? config('app.name')), 120, '');
     }
 }

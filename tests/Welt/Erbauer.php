@@ -1,6 +1,6 @@
 <?php
 
-namespace Peppermint\Verbindungen\Tests\Welt;
+namespace Peppermint\SystemBridge\Tests\Welt;
 
 use Closure;
 use Orchestra\Testbench\Foundation\Application;

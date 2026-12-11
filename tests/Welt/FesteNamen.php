@@ -1,8 +1,8 @@
 <?php
 
-namespace Peppermint\Verbindungen\Tests\Welt;
+namespace Peppermint\SystemBridge\Tests\Welt;
 
-use Peppermint\Verbindungen\Netz\Namensaufloesung;
+use Peppermint\SystemBridge\Netz\Namensaufloesung;
 
 final class FesteNamen extends Namensaufloesung
 {

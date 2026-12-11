@@ -1,17 +1,17 @@
 <?php
 
-namespace Peppermint\Verbindungen\Netz;
+namespace Peppermint\SystemBridge\Netz;
 
 use Closure;
 use GuzzleHttp\Promise\Create;
 use Illuminate\Http\Client\PendingRequest;
 use Illuminate\Support\Facades\Http;
-use Peppermint\Verbindungen\Ablauf\Pflege;
-use Peppermint\Verbindungen\Fehler\VerbindungFehler;
-use Peppermint\Verbindungen\Modelle\Verbindung;
-use Peppermint\Verbindungen\Signatur;
-use Peppermint\Verbindungen\Stand;
-use Peppermint\Verbindungen\Verzeichnis;
+use Peppermint\SystemBridge\Ablauf\Pflege;
+use Peppermint\SystemBridge\Fehler\VerbindungFehler;
+use Peppermint\SystemBridge\Modelle\Verbindung;
+use Peppermint\SystemBridge\Signatur;
+use Peppermint\SystemBridge\Stand;
+use Peppermint\SystemBridge\Verzeichnis;
 use Psr\Http\Message\RequestInterface;
 use Psr\Http\Message\ResponseInterface;
 use Throwable;

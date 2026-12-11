@@ -1,10 +1,10 @@
 <?php
 
-namespace Peppermint\Verbindungen\Http\Middleware;
+namespace Peppermint\SystemBridge\Http\Middleware;
 
 use Closure;
 use Illuminate\Http\Request;
-use Peppermint\Verbindungen\Zugang;
+use Peppermint\SystemBridge\Zugang;
 use Symfony\Component\HttpFoundation\Response;
 
 /** Seiten nur für Berechtigte, nicht einbettbar und ohne Spuren in fremden Logs. */

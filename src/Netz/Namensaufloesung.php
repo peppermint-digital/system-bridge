@@ -1,8 +1,8 @@
 <?php
 
-namespace Peppermint\Verbindungen\Netz;
+namespace Peppermint\SystemBridge\Netz;
 
-use Peppermint\Verbindungen\Fehler\VerbindungFehler;
+use Peppermint\SystemBridge\Fehler\VerbindungFehler;
 
 /** Löst einen Namen auf und lässt nur öffentliche IPs durch, damit niemand uns ins eigene Netz schickt. */
 class Namensaufloesung

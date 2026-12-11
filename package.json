@@ -1,7 +1,7 @@
 {
-    "name": "@peppermint-digital/verbindungen",
+    "name": "@peppermint-digital/system-bridge",
     "version": "0.1.0",
-    "description": "Oberfläche zum Paket peppermint/verbindungen: die Seiten „Verbindungen“ und „Verbindung zulassen“.",
+    "description": "Oberfläche zum Paket peppermint/system-bridge: die Seiten „Verbindungen“ und „Verbindung zulassen“.",
     "license": "MIT",
     "type": "module",
     "main": "./dist/index.js",

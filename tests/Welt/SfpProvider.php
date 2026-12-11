@@ -1,15 +1,15 @@
 <?php
 
-namespace Peppermint\Verbindungen\Tests\Welt;
+namespace Peppermint\SystemBridge\Tests\Welt;
 
-use Peppermint\Verbindungen\Facades\Verbindungen;
+use Peppermint\SystemBridge\Facades\Verbindungen;
 
 class SfpProvider extends Grundlage
 {
     public function boot(): void
     {
         parent::boot();
-        config(['verbindungen.produkt' => 'sfp', 'verbindungen.name' => 'Schülerferienpass']);
+        config(['system-bridge.produkt' => 'sfp', 'system-bridge.name' => 'Schülerferienpass']);
         Verbindungen::bietet('sfp.uebergabe', 'Anbieter anlegen');
         $this->endpunkt('/api/partner', 'sfp.uebergabe');
     }

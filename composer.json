@@ -1,5 +1,5 @@
 {
-    "name": "peppermint/verbindungen",
+    "name": "peppermint/system-bridge",
     "description": "Produkte per Klick miteinander verbinden: Weiterleitung, Einmal-Code, Schlüsseltausch zwischen den Servern.",
     "type": "library",
     "license": "MIT",
@@ -14,9 +14,9 @@
         "orchestra/testbench": "^10.0|^11.0",
         "pestphp/pest": "^3.0|^4.0"
     },
-    "autoload": {"psr-4": {"Peppermint\\Verbindungen\\": "src/"}},
-    "autoload-dev": {"psr-4": {"Peppermint\\Verbindungen\\Tests\\": "tests/"}},
-    "extra": {"laravel": {"providers": ["Peppermint\\Verbindungen\\VerbindungenServiceProvider"]}},
+    "autoload": {"psr-4": {"Peppermint\\SystemBridge\\": "src/"}},
+    "autoload-dev": {"psr-4": {"Peppermint\\SystemBridge\\Tests\\": "tests/"}},
+    "extra": {"laravel": {"providers": ["Peppermint\\SystemBridge\\SystemBridgeServiceProvider"]}},
     "scripts": {
         "test": "pest",
         "lint": "pint --test",

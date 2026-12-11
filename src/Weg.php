@@ -1,8 +1,8 @@
 <?php
 
-namespace Peppermint\Verbindungen;
+namespace Peppermint\SystemBridge;
 
-use Peppermint\Verbindungen\Einheiten\EinheitQuelle;
+use Peppermint\SystemBridge\Einheiten\EinheitQuelle;
 
 /** Ein angemeldeter Weg, aus Sicht dieses Produkts (bietet ODER nutzt). */
 final readonly class Weg

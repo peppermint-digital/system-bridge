@@ -1,6 +1,6 @@
 <?php
 
-namespace Peppermint\Verbindungen\Netz;
+namespace Peppermint\SystemBridge\Netz;
 
 use GuzzleHttp\Psr7\DroppingStream;
 use GuzzleHttp\Psr7\Utils;
@@ -8,9 +8,9 @@ use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Http\Client\PendingRequest;
 use Illuminate\Http\Client\Response;
 use Illuminate\Support\Facades\Http;
-use Peppermint\Verbindungen\Adresse;
-use Peppermint\Verbindungen\Fehler\GegenseiteKenntUnsNicht;
-use Peppermint\Verbindungen\Fehler\VerbindungFehler;
+use Peppermint\SystemBridge\Adresse;
+use Peppermint\SystemBridge\Fehler\GegenseiteKenntUnsNicht;
+use Peppermint\SystemBridge\Fehler\VerbindungFehler;
 use Throwable;
 
 /**

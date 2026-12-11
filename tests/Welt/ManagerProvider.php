@@ -1,15 +1,15 @@
 <?php
 
-namespace Peppermint\Verbindungen\Tests\Welt;
+namespace Peppermint\SystemBridge\Tests\Welt;
 
-use Peppermint\Verbindungen\Facades\Verbindungen;
+use Peppermint\SystemBridge\Facades\Verbindungen;
 
 class ManagerProvider extends Grundlage
 {
     public function boot(): void
     {
         parent::boot();
-        config(['verbindungen.produkt' => 'manager', 'verbindungen.name' => 'Manager']);
+        config(['system-bridge.produkt' => 'manager', 'system-bridge.name' => 'Manager']);
         Verbindungen::bietet('shop.bestellungen', 'Bestellungen annehmen', einheit: LadenQuelle::class);
         Verbindungen::nutzt('shop.bestandsmeldung', 'Bestand an den Shop melden', einheit: LadenQuelle::class, signiert: true);
         Verbindungen::nutzt('sfp.uebergabe', 'Anbieter übergeben', einzig: true);

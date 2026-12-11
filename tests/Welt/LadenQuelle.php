@@ -1,9 +1,9 @@
 <?php
 
-namespace Peppermint\Verbindungen\Tests\Welt;
+namespace Peppermint\SystemBridge\Tests\Welt;
 
-use Peppermint\Verbindungen\Einheiten\Einheit;
-use Peppermint\Verbindungen\Einheiten\EinheitQuelle;
+use Peppermint\SystemBridge\Einheiten\Einheit;
+use Peppermint\SystemBridge\Einheiten\EinheitQuelle;
 
 class LadenQuelle implements EinheitQuelle
 {

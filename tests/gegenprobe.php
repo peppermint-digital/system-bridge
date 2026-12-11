@@ -32,7 +32,7 @@ $proben = [
     ['64 KB', 'src/Netz/Postbote.php', 'strlen($antwort->body()) > self::HOECHSTENS ? null :', '', 'hoechstens 64'],
     ['fremder Vorgang', 'src/Http/Controllers/ZulassenController.php', " && hash_equals(\$v['id'], (string) \$request->string('vorgang'))", '', 'keinen fremden Vorgang'],
     ['nicht einbettbar', 'src/Http/Middleware/DarfVerwalten.php', "        \$antwort->headers->set('X-Frame-Options', 'DENY');\n", '', 'nicht einbetten'],
-    ['ohne Gate keine Routen', 'src/VerbindungenServiceProvider.php', ' || ! Gate::has(Zugang::RECHT)', '', 'ohne Gate'],
+    ['ohne Gate keine Routen', 'src/SystemBridgeServiceProvider.php', ' || ! Gate::has(Zugang::RECHT)', '', 'ohne Gate'],
     ['ohne Recht', 'src/Http/Middleware/DarfVerwalten.php', '        abort_unless($this->zugang->darfIrgendetwas(), 403);', '', 'ohne Recht nichts zu'],
     ['Kunden-Admin: fremde Verbindung', 'src/Http/Controllers/SeiteController.php', '        abort_unless($this->darf($v), 403);', '', 'Kunden-Admin'],
     ['Kunden-Admin: Liste', 'src/Http/Controllers/SeiteController.php', '            ->filter(fn (Verbindung $v): bool => $this->darf($v))', '', 'Kunden-Admin'],

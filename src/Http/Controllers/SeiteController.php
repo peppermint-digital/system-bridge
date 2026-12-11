@@ -1,21 +1,21 @@
 <?php
 
-namespace Peppermint\Verbindungen\Http\Controllers;
+namespace Peppermint\SystemBridge\Http\Controllers;
 
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
-use Peppermint\Verbindungen\Ablauf\Pflege;
-use Peppermint\Verbindungen\Ablauf\Verbinden;
-use Peppermint\Verbindungen\Adresse;
-use Peppermint\Verbindungen\Einheiten\Einheit;
-use Peppermint\Verbindungen\Fehler\VerbindungFehler;
-use Peppermint\Verbindungen\Modelle\Verbindung;
-use Peppermint\Verbindungen\Stand;
-use Peppermint\Verbindungen\Verzeichnis;
-use Peppermint\Verbindungen\Weg;
-use Peppermint\Verbindungen\Zugang;
+use Peppermint\SystemBridge\Ablauf\Pflege;
+use Peppermint\SystemBridge\Ablauf\Verbinden;
+use Peppermint\SystemBridge\Adresse;
+use Peppermint\SystemBridge\Einheiten\Einheit;
+use Peppermint\SystemBridge\Fehler\VerbindungFehler;
+use Peppermint\SystemBridge\Modelle\Verbindung;
+use Peppermint\SystemBridge\Stand;
+use Peppermint\SystemBridge\Verzeichnis;
+use Peppermint\SystemBridge\Weg;
+use Peppermint\SystemBridge\Zugang;
 
 /** Die Seite „Verbindungen“ und alles, was man dort klickt. */
 class SeiteController
@@ -39,7 +39,7 @@ class SeiteController
             ->get()
             ->filter(fn (Verbindung $v): bool => $this->darf($v));
 
-        return Inertia::render(config('verbindungen.seiten.liste'), [
+        return Inertia::render(config('system-bridge.seiten.liste'), [
             'verbindungen' => $liste->map(fn (Verbindung $v): array => $this->zeile($v))->values()->all(),
             'ziele' => collect($this->adresse->bekannte())->map(fn (string $name, string $adresse): array => ['name' => $name, 'adresse' => $adresse])->values()->all(),
             'einheiten' => $this->einheiten(),

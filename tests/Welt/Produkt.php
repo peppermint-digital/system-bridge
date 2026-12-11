@@ -1,6 +1,6 @@
 <?php
 
-namespace Peppermint\Verbindungen\Tests\Welt;
+namespace Peppermint\SystemBridge\Tests\Welt;
 
 use Closure;
 use Illuminate\Auth\GenericUser;
@@ -12,9 +12,9 @@ use Illuminate\Http\Client\Factory;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Facade;
 use Inertia\ServiceProvider as InertiaServiceProvider;
-use Peppermint\Verbindungen\Modelle\Verbindung;
-use Peppermint\Verbindungen\Netz\Namensaufloesung;
-use Peppermint\Verbindungen\VerbindungenServiceProvider;
+use Peppermint\SystemBridge\Modelle\Verbindung;
+use Peppermint\SystemBridge\Netz\Namensaufloesung;
+use Peppermint\SystemBridge\SystemBridgeServiceProvider;
 use RuntimeException;
 use Symfony\Component\HttpFoundation\Response;
 
@@ -40,7 +40,7 @@ final class Produkt
                 'database.connections.testing' => ['driver' => 'sqlite', 'database' => ':memory:', 'prefix' => '', 'foreign_key_constraints' => true],
                 'session.driver' => 'array',
                 'cache.default' => 'array',
-                'verbindungen.bekannt' => [
+                'system-bridge.bekannt' => [
                     ['name' => 'Manager', 'adresse' => 'https://manager.test'],
                     ['name' => 'Shop', 'adresse' => 'https://shop.test'],
                     ['name' => 'SFP', 'adresse' => 'https://sfp.test'],
@@ -53,7 +53,7 @@ final class Produkt
             $app->bind(Namensaufloesung::class, fn () => new FesteNamen);
         };
 
-        $this->app = Erbauer::create(options: ['extra' => ['providers' => [InertiaServiceProvider::class, VerbindungenServiceProvider::class, $provider], 'dont-discover' => ['*']]]);
+        $this->app = Erbauer::create(options: ['extra' => ['providers' => [InertiaServiceProvider::class, SystemBridgeServiceProvider::class, $provider], 'dont-discover' => ['*']]]);
 
         $this->in(function () use ($provider): void {
             $this->app->make(\Illuminate\Contracts\Console\Kernel::class)->call('migrate', ['--force' => true]);

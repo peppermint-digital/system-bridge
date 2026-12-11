@@ -1,17 +1,17 @@
 <?php
 
-namespace Peppermint\Verbindungen\Http\Middleware;
+namespace Peppermint\SystemBridge\Http\Middleware;
 
 use Closure;
 use Illuminate\Contracts\Encryption\DecryptException;
 use Illuminate\Http\Request;
 use LogicException;
-use Peppermint\Verbindungen\Geheim;
-use Peppermint\Verbindungen\Modelle\Verbindung;
-use Peppermint\Verbindungen\Netz\Postbote;
-use Peppermint\Verbindungen\Signatur;
-use Peppermint\Verbindungen\Stand;
-use Peppermint\Verbindungen\Verzeichnis;
+use Peppermint\SystemBridge\Geheim;
+use Peppermint\SystemBridge\Modelle\Verbindung;
+use Peppermint\SystemBridge\Netz\Postbote;
+use Peppermint\SystemBridge\Signatur;
+use Peppermint\SystemBridge\Stand;
+use Peppermint\SystemBridge\Verzeichnis;
 use Symfony\Component\HttpFoundation\Response;
 
 /**

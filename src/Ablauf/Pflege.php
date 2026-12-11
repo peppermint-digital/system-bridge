@@ -1,19 +1,19 @@
 <?php
 
-namespace Peppermint\Verbindungen\Ablauf;
+namespace Peppermint\SystemBridge\Ablauf;
 
 use Illuminate\Contracts\Encryption\DecryptException;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\DB;
-use Peppermint\Verbindungen\Ereignisse\VerbindungGetrennt;
-use Peppermint\Verbindungen\Ereignisse\VerbindungHergestellt;
-use Peppermint\Verbindungen\Fehler\GegenseiteKenntUnsNicht;
-use Peppermint\Verbindungen\Fehler\VerbindungFehler;
-use Peppermint\Verbindungen\Geheim;
-use Peppermint\Verbindungen\Modelle\Verbindung;
-use Peppermint\Verbindungen\Netz\Postbote;
-use Peppermint\Verbindungen\Stand;
-use Peppermint\Verbindungen\Verzeichnis;
+use Peppermint\SystemBridge\Ereignisse\VerbindungGetrennt;
+use Peppermint\SystemBridge\Ereignisse\VerbindungHergestellt;
+use Peppermint\SystemBridge\Fehler\GegenseiteKenntUnsNicht;
+use Peppermint\SystemBridge\Fehler\VerbindungFehler;
+use Peppermint\SystemBridge\Geheim;
+use Peppermint\SystemBridge\Modelle\Verbindung;
+use Peppermint\SystemBridge\Netz\Postbote;
+use Peppermint\SystemBridge\Stand;
+use Peppermint\SystemBridge\Verzeichnis;
 
 /** Alles, was mit einer bestehenden Verbindung geschieht. */
 class Pflege

@@ -1,6 +1,6 @@
 <?php
 
-namespace Peppermint\Verbindungen\Einheiten;
+namespace Peppermint\SystemBridge\Einheiten;
 
 /** Woher ein Produkt seine Einheiten nimmt. Wer darf, entscheidet das Gate, nicht die Quelle. */
 interface EinheitQuelle

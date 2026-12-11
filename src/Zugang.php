@@ -1,9 +1,9 @@
 <?php
 
-namespace Peppermint\Verbindungen;
+namespace Peppermint\SystemBridge;
 
 use Illuminate\Support\Facades\Gate;
-use Peppermint\Verbindungen\Einheiten\Einheit;
+use Peppermint\SystemBridge\Einheiten\Einheit;
 
 /** Wer darf? Das entscheidet das Produkt mit seinem Gate; hier wird nur gefragt. */
 class Zugang

@@ -1,6 +1,6 @@
 <?php
 
-namespace Peppermint\Verbindungen\Tests\Welt;
+namespace Peppermint\SystemBridge\Tests\Welt;
 
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Http\Request;
@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\ServiceProvider;
-use Peppermint\Verbindungen\Modelle\Verbindung;
+use Peppermint\SystemBridge\Modelle\Verbindung;
 
 abstract class Grundlage extends ServiceProvider
 {

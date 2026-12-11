@@ -1,6 +1,6 @@
 <?php
 
-namespace Peppermint\Verbindungen\Einheiten;
+namespace Peppermint\SystemBridge\Einheiten;
 
 use Illuminate\Database\Eloquent\Model;
 

@@ -5,18 +5,18 @@ use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Route;
-use Peppermint\Verbindungen\Adresse;
-use Peppermint\Verbindungen\Fehler\VerbindungFehler;
-use Peppermint\Verbindungen\Geheim;
-use Peppermint\Verbindungen\Modelle\Anfrage;
-use Peppermint\Verbindungen\Modelle\Verbindung;
-use Peppermint\Verbindungen\Signatur;
-use Peppermint\Verbindungen\Tests\Welt\FesteNamen;
-use Peppermint\Verbindungen\Tests\Welt\Laden;
-use Peppermint\Verbindungen\Tests\Welt\ManagerProvider;
-use Peppermint\Verbindungen\Tests\Welt\OhneGateProvider;
-use Peppermint\Verbindungen\Tests\Welt\Produkt;
-use Peppermint\Verbindungen\Tests\Welt\ShopProvider;
+use Peppermint\SystemBridge\Adresse;
+use Peppermint\SystemBridge\Fehler\VerbindungFehler;
+use Peppermint\SystemBridge\Geheim;
+use Peppermint\SystemBridge\Modelle\Anfrage;
+use Peppermint\SystemBridge\Modelle\Verbindung;
+use Peppermint\SystemBridge\Signatur;
+use Peppermint\SystemBridge\Tests\Welt\FesteNamen;
+use Peppermint\SystemBridge\Tests\Welt\Laden;
+use Peppermint\SystemBridge\Tests\Welt\ManagerProvider;
+use Peppermint\SystemBridge\Tests\Welt\OhneGateProvider;
+use Peppermint\SystemBridge\Tests\Welt\Produkt;
+use Peppermint\SystemBridge\Tests\Welt\ShopProvider;
 
 /** Query-Teile einer Adresse. */
 function teile(string $url): array

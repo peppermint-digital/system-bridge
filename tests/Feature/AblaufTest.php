@@ -3,10 +3,10 @@
 use Illuminate\Http\Client\Factory;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
-use Peppermint\Verbindungen\Facades\Verbindungen;
-use Peppermint\Verbindungen\Modelle\Anfrage;
-use Peppermint\Verbindungen\Tests\Welt\Laden;
-use Peppermint\Verbindungen\Tests\Welt\Produkt;
+use Peppermint\SystemBridge\Facades\Verbindungen;
+use Peppermint\SystemBridge\Modelle\Anfrage;
+use Peppermint\SystemBridge\Tests\Welt\Laden;
+use Peppermint\SystemBridge\Tests\Welt\Produkt;
 
 /** Der Weg, der klappen soll. */
 it('verbindet Shop und Manager per Klick, in beide Richtungen', function () {

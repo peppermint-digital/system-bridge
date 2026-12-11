@@ -1,15 +1,19 @@
-# peppermint/verbindungen
+# System Bridge
+
+`ai-brain-bridge` verbindet ein System mit AI Brain, `system-bridge` verbindet Systeme untereinander (System↔System).
 
 Produkte per Klick miteinander verbinden. Ein Admin klickt in System A „Verbinden“, stimmt in System B zu („Zulassen“), fertig. Die Schlüssel tauschen nur die Server; niemand kopiert etwas, nichts steht in der `.env`.
 
-Ein Repository, zwei Pakete: `peppermint/verbindungen` (Composer) und `@peppermint-digital/verbindungen` (npm). **Beide immer zusammen anheben.**
+Die Fachbegriffe bleiben deutsch: Tabellen `verbindungen`/`verbindungs_anfragen`, Routen `verbindungen.*` und `/api/verbindungen/*`, Gate `verbindungen.verwalten`, Middleware `verbindung:<weg>`, Fassade `Verbindungen`, Seite „Verbindungen“. Nur Paketname, Namespace (`Peppermint\SystemBridge`) und Config (`config/system-bridge.php`) heißen „System Bridge“.
+
+Ein Repository, zwei Pakete: `peppermint/system-bridge` (Composer) und `@peppermint-digital/system-bridge` (npm). **Beide immer zusammen anheben.**
 
 ## So bindet ein Produkt das Paket ein
 
 ### 1. Installieren
 
 ```bash
-composer require peppermint/verbindungen
+composer require peppermint/system-bridge
 npm install github:peppermint-digital/verbindungen#<tag>
 php artisan migrate
 ```
@@ -19,7 +23,7 @@ Das legt `verbindungen` und `verbindungs_anfragen` an. `APP_URL` muss die echte 
 In der CSS-Datei (Tailwind 4 durchsucht `node_modules` nicht von selbst; Pfad anpassen):
 
 ```css
-@source '../../node_modules/@peppermint-digital/verbindungen/dist';
+@source '../../node_modules/@peppermint-digital/system-bridge/dist';
 ```
 
 ### 2. Recht: das Gate
@@ -40,7 +44,7 @@ Gate::define('verbindungen.verwalten', fn ($wer, $einheit = null) => ($wer insta
 ### 3. Wege anmelden (`boot()` eines ServiceProviders)
 
 ```php
-use Peppermint\Verbindungen\Facades\Verbindungen;
+use Peppermint\SystemBridge\Facades\Verbindungen;
 
 // Manager
 Verbindungen::bietet('shop.bestellungen', 'Bestellungen annehmen', einheit: ExternalShopEinheit::class);
@@ -63,7 +67,7 @@ Eine Einheit ist eine kleine Klasse (`EinheitQuelle`): `typ()`, `bezeichnung()`,
 
 ```tsx
 // resources/js/pages/verbindungen/index.tsx
-import { VerbindungenListe, type VerbindungenListeProps } from '@peppermint-digital/verbindungen';
+import { VerbindungenListe, type VerbindungenListeProps } from '@peppermint-digital/system-bridge';
 
 export default function Verbindungen(props: VerbindungenListeProps) {
     return <AppLayout><VerbindungenListe {...props} /></AppLayout>;
@@ -72,7 +76,7 @@ export default function Verbindungen(props: VerbindungenListeProps) {
 
 ```tsx
 // resources/js/pages/verbindungen/zulassen.tsx
-import { VerbindungZulassen, type VerbindungZulassenProps } from '@peppermint-digital/verbindungen';
+import { VerbindungZulassen, type VerbindungZulassenProps } from '@peppermint-digital/system-bridge';
 
 export default function Zulassen(props: VerbindungZulassenProps) {
     return <AppLayout><VerbindungZulassen {...props} /></AppLayout>;
@@ -83,7 +87,7 @@ Menüpunkt auf `/verbindungen`.
 
 ### 5. Einstellungen, nur wenn nötig
 
-`php artisan vendor:publish --tag=verbindungen-config`
+`php artisan vendor:publish --tag=system-bridge-config`
 
 | Schlüssel | Wofür |
 |---|---|

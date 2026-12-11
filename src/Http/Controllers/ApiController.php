@@ -1,18 +1,18 @@
 <?php
 
-namespace Peppermint\Verbindungen\Http\Controllers;
+namespace Peppermint\SystemBridge\Http\Controllers;
 
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
-use Peppermint\Verbindungen\Ablauf\Pflege;
-use Peppermint\Verbindungen\Ablauf\Verbinden;
-use Peppermint\Verbindungen\Ablauf\Zulassen;
-use Peppermint\Verbindungen\Fehler\VerbindungFehler;
-use Peppermint\Verbindungen\Geheim;
-use Peppermint\Verbindungen\Modelle\Anfrage;
-use Peppermint\Verbindungen\Modelle\Verbindung;
-use Peppermint\Verbindungen\Stand;
+use Peppermint\SystemBridge\Ablauf\Pflege;
+use Peppermint\SystemBridge\Ablauf\Verbinden;
+use Peppermint\SystemBridge\Ablauf\Zulassen;
+use Peppermint\SystemBridge\Fehler\VerbindungFehler;
+use Peppermint\SystemBridge\Geheim;
+use Peppermint\SystemBridge\Modelle\Anfrage;
+use Peppermint\SystemBridge\Modelle\Verbindung;
+use Peppermint\SystemBridge\Stand;
 
 /** Was die Systeme untereinander reden. */
 class ApiController

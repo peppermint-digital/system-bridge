@@ -1,12 +1,12 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use Peppermint\Verbindungen\Http\Controllers\SeiteController;
-use Peppermint\Verbindungen\Http\Controllers\ZulassenController;
-use Peppermint\Verbindungen\Http\Middleware\DarfVerwalten;
+use Peppermint\SystemBridge\Http\Controllers\SeiteController;
+use Peppermint\SystemBridge\Http\Controllers\ZulassenController;
+use Peppermint\SystemBridge\Http\Middleware\DarfVerwalten;
 
 // Die Pfade sind Teil der Absprache zwischen den Produkten und nicht einstellbar.
-Route::middleware([...(array) config('verbindungen.web_middleware'), DarfVerwalten::class])
+Route::middleware([...(array) config('system-bridge.web_middleware'), DarfVerwalten::class])
     ->prefix('verbindungen')
     ->name('verbindungen.')
     ->group(function (): void {

@@ -1,14 +1,14 @@
 <?php
 
-namespace Peppermint\Verbindungen;
+namespace Peppermint\SystemBridge;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Collection;
 use InvalidArgumentException;
-use Peppermint\Verbindungen\Einheiten\Einheit;
-use Peppermint\Verbindungen\Einheiten\EinheitQuelle;
-use Peppermint\Verbindungen\Fehler\MehrdeutigeVerbindung;
-use Peppermint\Verbindungen\Modelle\Verbindung;
+use Peppermint\SystemBridge\Einheiten\Einheit;
+use Peppermint\SystemBridge\Einheiten\EinheitQuelle;
+use Peppermint\SystemBridge\Fehler\MehrdeutigeVerbindung;
+use Peppermint\SystemBridge\Modelle\Verbindung;
 
 /** Welche Wege dieses Produkt bietet und nutzt — und welche Verbindung für einen Weg gilt. */
 class Verzeichnis

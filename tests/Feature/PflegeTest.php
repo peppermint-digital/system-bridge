@@ -8,17 +8,17 @@ use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Http;
-use Peppermint\Verbindungen\Ablauf\Pflege;
-use Peppermint\Verbindungen\Ereignisse\VerbindungGetrennt;
-use Peppermint\Verbindungen\Ereignisse\VerbindungHergestellt;
-use Peppermint\Verbindungen\Facades\Verbindungen;
-use Peppermint\Verbindungen\Fehler\MehrdeutigeVerbindung;
-use Peppermint\Verbindungen\Geheim;
-use Peppermint\Verbindungen\Http\Controllers\SeiteController;
-use Peppermint\Verbindungen\Modelle\Verbindung;
-use Peppermint\Verbindungen\Tests\Welt\Laden;
-use Peppermint\Verbindungen\Tests\Welt\ManagerProvider;
-use Peppermint\Verbindungen\Tests\Welt\Produkt;
+use Peppermint\SystemBridge\Ablauf\Pflege;
+use Peppermint\SystemBridge\Ereignisse\VerbindungGetrennt;
+use Peppermint\SystemBridge\Ereignisse\VerbindungHergestellt;
+use Peppermint\SystemBridge\Facades\Verbindungen;
+use Peppermint\SystemBridge\Fehler\MehrdeutigeVerbindung;
+use Peppermint\SystemBridge\Geheim;
+use Peppermint\SystemBridge\Http\Controllers\SeiteController;
+use Peppermint\SystemBridge\Modelle\Verbindung;
+use Peppermint\SystemBridge\Tests\Welt\Laden;
+use Peppermint\SystemBridge\Tests\Welt\ManagerProvider;
+use Peppermint\SystemBridge\Tests\Welt\Produkt;
 
 function schluesselVon(Produkt $p): string
 {

@@ -1,7 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use Peppermint\Verbindungen\Http\Controllers\ApiController;
+use Peppermint\SystemBridge\Http\Controllers\ApiController;
 
 // Drosselung vor dem Nachweis, damit auch Fehlversuche zählen.
 Route::middleware('throttle:verbindungen')->prefix('api/verbindungen')->name('verbindungen.api.')->group(function (): void {

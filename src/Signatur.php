@@ -1,6 +1,6 @@
 <?php
 
-namespace Peppermint\Verbindungen;
+namespace Peppermint\SystemBridge;
 
 /** HMAC-SHA256 über `<Zeitstempel>.<Rumpf>`, wie die Shop-Webhooks. Älter als fünf Minuten gilt nicht. */
 final class Signatur

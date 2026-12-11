@@ -1,20 +1,20 @@
 <?php
 
-namespace Peppermint\Verbindungen\Http\Controllers;
+namespace Peppermint\SystemBridge\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
-use Peppermint\Verbindungen\Ablauf\Zulassen;
-use Peppermint\Verbindungen\Adresse;
-use Peppermint\Verbindungen\Einheiten\Einheit;
-use Peppermint\Verbindungen\Fehler\VerbindungFehler;
-use Peppermint\Verbindungen\Geheim;
-use Peppermint\Verbindungen\Modelle\Verbindung;
-use Peppermint\Verbindungen\Stand;
-use Peppermint\Verbindungen\Verzeichnis;
-use Peppermint\Verbindungen\Weg;
-use Peppermint\Verbindungen\Zugang;
+use Peppermint\SystemBridge\Ablauf\Zulassen;
+use Peppermint\SystemBridge\Adresse;
+use Peppermint\SystemBridge\Einheiten\Einheit;
+use Peppermint\SystemBridge\Fehler\VerbindungFehler;
+use Peppermint\SystemBridge\Geheim;
+use Peppermint\SystemBridge\Modelle\Verbindung;
+use Peppermint\SystemBridge\Stand;
+use Peppermint\SystemBridge\Verzeichnis;
+use Peppermint\SystemBridge\Weg;
+use Peppermint\SystemBridge\Zugang;
 use Symfony\Component\HttpFoundation\Response;
 
 /** Die Seite „Möchtest du das zulassen?“. */
@@ -184,6 +184,6 @@ class ZulassenController
     /** @param  array<string, mixed>  $daten */
     private function seite(string $schritt, array $daten)
     {
-        return Inertia::render(config('verbindungen.seiten.zulassen'), ['schritt' => $schritt, ...$daten]);
+        return Inertia::render(config('system-bridge.seiten.zulassen'), ['schritt' => $schritt, ...$daten]);
     }
 }

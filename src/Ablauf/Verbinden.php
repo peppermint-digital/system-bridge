@@ -1,20 +1,20 @@
 <?php
 
-namespace Peppermint\Verbindungen\Ablauf;
+namespace Peppermint\SystemBridge\Ablauf;
 
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
-use Peppermint\Verbindungen\Adresse;
-use Peppermint\Verbindungen\Einheiten\Einheit;
-use Peppermint\Verbindungen\Fehler\VerbindungFehler;
-use Peppermint\Verbindungen\Geheim;
-use Peppermint\Verbindungen\Modelle\Anfrage;
-use Peppermint\Verbindungen\Modelle\Verbindung;
-use Peppermint\Verbindungen\Netz\Postbote;
-use Peppermint\Verbindungen\Person;
-use Peppermint\Verbindungen\Stand;
-use Peppermint\Verbindungen\Verzeichnis;
-use Peppermint\Verbindungen\Weg;
+use Peppermint\SystemBridge\Adresse;
+use Peppermint\SystemBridge\Einheiten\Einheit;
+use Peppermint\SystemBridge\Fehler\VerbindungFehler;
+use Peppermint\SystemBridge\Geheim;
+use Peppermint\SystemBridge\Modelle\Anfrage;
+use Peppermint\SystemBridge\Modelle\Verbindung;
+use Peppermint\SystemBridge\Netz\Postbote;
+use Peppermint\SystemBridge\Person;
+use Peppermint\SystemBridge\Stand;
+use Peppermint\SystemBridge\Verzeichnis;
+use Peppermint\SystemBridge\Weg;
 
 /** Die Seite, die „Verbinden“ klickt (A). */
 class Verbinden

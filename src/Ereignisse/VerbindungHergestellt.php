@@ -1,8 +1,8 @@
 <?php
 
-namespace Peppermint\Verbindungen\Ereignisse;
+namespace Peppermint\SystemBridge\Ereignisse;
 
-use Peppermint\Verbindungen\Modelle\Verbindung;
+use Peppermint\SystemBridge\Modelle\Verbindung;
 
 /** Beide Seiten haben sich bestätigt. Hier leert ein Produkt z. B. Zwischenspeicher. */
 final readonly class VerbindungHergestellt
