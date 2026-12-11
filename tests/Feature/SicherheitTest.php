@@ -215,6 +215,31 @@ it('laesst auch den Startenden eine unbekannte Adresse abtippen', function () {
     expect(Produkt::ziel($mit))->toStartWith('https://fremd.example/verbindungen/zulassen?');
 });
 
+it('bietet das eigene System nicht als Ziel an', function () {
+    // Eigene Adresse unter fremdem Namen, eigener Name unter der Adresse aus dem Betrieb (DevStack).
+    $manager = $this->manager(['system-bridge.bekannt' => [
+        ['name' => 'Altname', 'adresse' => 'https://manager.test'],
+        ['name' => 'Manager', 'adresse' => 'https://manager.betrieb.test'],
+        ['name' => 'Shop', 'adresse' => 'https://shop.test'],
+    ]]);
+
+    expect($manager->in(fn () => app(Adresse::class)->bekannte()))->toBe(['https://shop.test' => 'Shop'])
+        ->and($manager->seite('GET', '/verbindungen')['ziele'])->toBe([['name' => 'Shop', 'adresse' => 'https://shop.test']]);
+});
+
+it('lehnt eine Verbindung mit sich selbst ab', function () {
+    $manager = $this->manager();
+
+    $start = $manager->seite('POST', '/verbindungen/anfragen', ['adresse' => 'https://manager.test', 'host' => 'manager.test', 'einheit' => 'shop:1']);
+    expect($start['fehler_felder']['adresse'] ?? null)->toContain('sich selbst')
+        ->and($manager->in(fn () => Anfrage::count()))->toBe(0);
+
+    $link = '/verbindungen/zulassen?'.http_build_query(['von' => 'https://manager.test', 'anfrage' => str_repeat('a', 30), 'state' => str_repeat('s', 30)]);
+    $zulassen = $manager->seite('GET', $link);
+    expect($zulassen['schritt'])->toBe('fehler')->and($zulassen['text'])->toContain('sich selbst')
+        ->and($this->welt->verkehr)->toBe([]);
+});
+
 it('vertraut einer getrennten Gegenstelle nicht weiter', function () {
     $fremd = $this->welt->baue('https://fremd.example', ManagerProvider::class);
     $this->shop()->in(fn () => Verbindung::create([

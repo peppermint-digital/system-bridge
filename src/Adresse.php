@@ -68,14 +68,22 @@ final class Adresse
 
     /**
      * Bekannte Gegenstellen: aus dem Code und jede, mit der gerade eine Verbindung steht.
+     * Nie das eigene System, weder unter seiner Adresse noch unter seinem Namen.
      *
      * @return array<string, string> Adresse => Name
      */
     public function bekannte(): array
     {
         $liste = [];
+        $ich = Person::produktName();
 
         foreach ([...(array) config('system-bridge.bekannt', []), ...$this->zusaetzlich] as $eintrag) {
+            // Im Code steht die Adresse aus dem Betrieb. Läuft das Produkt unter einer
+            // anderen (DevStack, Staging), erkennt es sich dort nur am eigenen Namen.
+            if ($eintrag['name'] === $ich) {
+                continue;
+            }
+
             $liste[self::pruefe($eintrag['adresse'])] = $eintrag['name'];
         }
 
