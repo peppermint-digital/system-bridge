@@ -60,6 +60,8 @@ $proben = [
     ['Erneuern: alter Schlüssel stirbt', 'src/Ablauf/Pflege.php', "                'eingang_hash' => \$v->eingang_hash_neu,\n", '', 'der alte gilt danach nicht mehr'],
     ['mehrdeutig', 'src/Verzeichnis.php', "return \$standard->count() === 1\n            ? \$standard->first()\n            : throw", "return true\n            ? (\$standard->first() ?? \$alle->first())\n            : throw", 'stumm eine zu nehmen'],
     ['keine halbe Verbindung', 'src/Ablauf/Verbinden.php', '            $v->delete();', '', 'keine halbe Verbindung'],
+    ['Einheit der Verbindung (herein)', 'src/Http/Middleware/PrueftVerbindung.php', '$v->einheit_type !== $angemeldet->einheitTyp()', 'false', 'ueber eine Verbindung|Einheit auch auf einem signierten'],
+    ['Einheit der Verbindung (hinaus)', 'src/Netz/Leitung.php', '$angemeldet !== null && $v->einheit_type !== $angemeldet->einheitTyp()', 'false', 'keinen Client fuer einen Weg einer anderen Einheit'],
     ['gewöhnliches 401 trennt nicht', 'src/Ablauf/Pflege.php', "\$status === 401 && \$stand === 'unbekannt'", '$status === 401', 'gewoehnliches 401'],
 ];
 

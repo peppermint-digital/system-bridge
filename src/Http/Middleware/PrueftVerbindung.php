@@ -16,7 +16,8 @@ use Symfony\Component\HttpFoundation\Response;
 
 /**
  * `verbindung:<weg>` — nur herein, wer über eine aktive Verbindung kommt, die
- * genau diesen Weg erlaubt. Danach: `Verbindung::aus($request)`.
+ * genau diesen Weg erlaubt und zu derselben Einheit gehört, für die der Weg
+ * angemeldet ist. Danach: `Verbindung::aus($request)`.
  *
  * Ohne Weg (nur im Paket): jede Verbindung, auch eine noch unbestätigte.
  */
@@ -60,6 +61,12 @@ class PrueftVerbindung
             }
 
             if (! in_array($weg, $v->eingang(), true)) {
+                return $this->antwort(403, 'Dieser Weg ist nicht erlaubt.');
+            }
+
+            // Zweiter Riegel neben Zulassen::hole: Eine Verbindung einer anderen
+            // Einheit (oder der ganzen Installation) darf diesen Weg nicht nehmen.
+            if ($v->einheit_type !== $angemeldet->einheitTyp()) {
                 return $this->antwort(403, 'Dieser Weg ist nicht erlaubt.');
             }
         }

@@ -35,11 +35,19 @@ class Leitung
             throw new VerbindungFehler("{$v->gegenstelle_name} hat „{$weg}“ nicht erlaubt.");
         }
 
+        $angemeldet = $this->verzeichnis->genutzte()[$weg] ?? null;
+
+        // Wer sich die Verbindung selbst holt statt über Verbindungen::fuer,
+        // darf damit trotzdem keinen Weg einer anderen Einheit gehen.
+        if ($angemeldet !== null && $v->einheit_type !== $angemeldet->einheitTyp()) {
+            throw new VerbindungFehler("„{$weg}“ gilt nicht für diese Verbindung.");
+        }
+
         if (! $v->lesbar()) {
             throw new VerbindungFehler('Der Schlüssel ist nicht mehr lesbar. Bitte neu verbinden.');
         }
 
-        $signiert = $this->verzeichnis->genutzte()[$weg]->signiert ?? false;
+        $signiert = $angemeldet->signiert ?? false;
 
         if ($signiert && ! $v->signatur_ausgang) {
             throw new VerbindungFehler("Für „{$weg}“ fehlt das Signatur-Geheimnis. Bitte neu verbinden.");

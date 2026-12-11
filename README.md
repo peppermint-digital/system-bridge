@@ -14,7 +14,7 @@ Ein Repository, zwei Pakete: `peppermint/system-bridge` (Composer) und `@pepperm
 
 ```bash
 composer require peppermint/system-bridge
-npm install github:peppermint-digital/verbindungen#<tag>
+npm install github:peppermint-digital/system-bridge#<tag>
 php artisan migrate
 ```
 

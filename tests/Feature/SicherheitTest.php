@@ -6,6 +6,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Route;
 use Peppermint\SystemBridge\Adresse;
+use Peppermint\SystemBridge\Facades\Verbindungen;
 use Peppermint\SystemBridge\Fehler\VerbindungFehler;
 use Peppermint\SystemBridge\Geheim;
 use Peppermint\SystemBridge\Modelle\Anfrage;
@@ -440,4 +441,59 @@ it('nimmt auf einem signierten Weg keinen blossen Schluessel', function () {
     $antwort = $this->manager()->in(fn () => Http::withToken($v->ausgang_schluessel)->post('https://shop.test/api/verwaltung/stock'));
 
     expect($antwort->status())->toBe(401);
+});
+
+// ---- Einheit der Verbindung --------------------------------------------
+
+/** Setzt die Einheit einer Verbindung von Hand, wie es der Klick-Ablauf nie täte. */
+function umhaengen(Produkt $p, ?string $typ, ?string $id): void
+{
+    $p->in(fn () => Verbindung::query()->update(['einheit_type' => $typ, 'einheit_id' => $id]));
+}
+
+/** Manager → SFP über die Verbindung des Managers, wie sie ist. */
+function uebergebe($test)
+{
+    return $test->manager()->in(fn () => Verbindungen::fuer('sfp.uebergabe')->client('sfp.uebergabe')->post('/api/partner', ['name' => 'X']));
+}
+
+/** Manager → Shop, signiert. */
+function meldeBestand($test)
+{
+    return $test->manager()->in(fn () => Verbindungen::fuer('shop.bestandsmeldung', 2)->client('shop.bestandsmeldung')->post('/api/verwaltung/stock', ['skus' => ['A1']]));
+}
+
+it('laesst einen Weg der ganzen Installation nicht ueber eine Verbindung mit Einheit', function (string $typ) {
+    $this->verbinde($this->manager(), $this->sfp());
+    expect(uebergebe($this)->status())->toBe(200);
+
+    umhaengen($this->sfp(), $typ, '1');
+
+    expect(uebergebe($this)->status())->toBe(403);
+})->with(['partner', 'shop']);
+
+it('laesst einen Weg einer Einheit nur ueber eine Verbindung derselben Einheit', function (?string $typ) {
+    $this->verbindeShop();
+    expect($this->bestelle()->status())->toBe(200);
+
+    umhaengen($this->manager(), $typ, $typ === null ? null : '2');
+
+    expect($this->bestelle()->status())->toBe(403);
+})->with(['ganze Installation' => [null], 'andere Einheit' => ['partner']]);
+
+it('prueft die Einheit auch auf einem signierten Weg', function (?string $typ) {
+    $this->verbindeShop();
+    expect(meldeBestand($this)->status())->toBe(200);
+
+    umhaengen($this->shop(), $typ, $typ === null ? null : '1');
+
+    expect(meldeBestand($this)->status())->toBe(403);
+})->with(['ganze Installation' => [null], 'andere Einheit' => ['partner']]);
+
+it('gibt keinen Client fuer einen Weg einer anderen Einheit heraus', function () {
+    $this->verbindeShop();
+    umhaengen($this->shop(), null, null);
+    $v = $this->shop()->verbindungen()[0];
+
+    $this->shop()->in(fn () => expect(fn () => $v->client('shop.bestellungen'))->toThrow(VerbindungFehler::class, 'gilt nicht für diese Verbindung'));
 });
