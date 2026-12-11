@@ -1,0 +1,40 @@
+{
+    "name": "@peppermint-digital/verbindungen",
+    "version": "0.1.0",
+    "description": "Oberfläche zum Paket peppermint/verbindungen: die Seiten „Verbindungen“ und „Verbindung zulassen“.",
+    "license": "MIT",
+    "type": "module",
+    "main": "./dist/index.js",
+    "module": "./dist/index.js",
+    "types": "./dist/index.d.ts",
+    "exports": { ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" } },
+    "files": ["dist"],
+    "scripts": {
+        "build": "tsup",
+        "typecheck": "tsc --noEmit",
+        "lint": "eslint .",
+        "test": "vitest run",
+        "prepare": "npm run build"
+    },
+    "peerDependencies": {
+        "@inertiajs/react": "^2 || ^3",
+        "react": "^18 || ^19",
+        "react-dom": "^18 || ^19"
+    },
+    "devDependencies": {
+        "@eslint/js": "^9.0.0",
+        "@inertiajs/react": "^3.0.0",
+        "@testing-library/react": "^16.3.0",
+        "@types/react": "^19.3.0",
+        "@types/react-dom": "^19.3.0",
+        "eslint": "^9.0.0",
+        "eslint-plugin-react-hooks": "^7.0.0",
+        "jsdom": "^30.0.1",
+        "react": "^19.3.0",
+        "react-dom": "^19.3.0",
+        "tsup": "^8.0.0",
+        "typescript": "^5.4.0",
+        "typescript-eslint": "^8.0.0",
+        "vitest": "^5.0.0"
+    }
+}
